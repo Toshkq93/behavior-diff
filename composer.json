@@ -1,0 +1,51 @@
+{
+    "name": "toshkq93/behavior-diff",
+    "description": "Checks that a PHP application behaves the same after an upgrade: generates requests for every endpoint, runs them on the old and the new version and reports the differences.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "php",
+        "upgrade",
+        "migration",
+        "regression",
+        "testing",
+        "diff",
+        "legacy"
+    ],
+    "homepage": "https://github.com/toshkq93/behavior-diff",
+    "authors": [
+        {
+            "name": "toshkq93",
+            "homepage": "https://github.com/toshkq93"
+        }
+    ],
+    "require": {
+        "php": ">=7.1",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6|^10.5|^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Toshkq93\\BehaviorDiff\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Toshkq93\\BehaviorDiff\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/behavior-diff"
+    ],
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true,
+        "platform-check": false
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

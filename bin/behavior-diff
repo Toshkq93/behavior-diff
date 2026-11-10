@@ -1,0 +1,19 @@
+#!/usr/bin/env php
+<?php
+
+foreach ([
+    __DIR__.'/../../../autoload.php',
+    __DIR__.'/../vendor/autoload.php',
+] as $autoload) {
+    if (is_file($autoload)) {
+        require $autoload;
+        break;
+    }
+}
+
+if (! class_exists(\Toshkq93\BehaviorDiff\Cli\Application::class)) {
+    fwrite(STDERR, "behavior-diff: run `composer install` first.\n");
+    exit(2);
+}
+
+exit((new \Toshkq93\BehaviorDiff\Cli\Application())->run(array_slice($argv, 1)));
